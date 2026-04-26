@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIFT English Club · 江西服装学院英语协会</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Noto+Serif+SC:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5EDD4;
+    --dark: #1A1209;
+    --ink: #2C2318;
+    --mid: #6B5B3E;
+    --muted: #A08C6E;
+    --cream: #FAF6EE;
+    --white: #FFFFFF;
+    --red-accent: #8B1A1A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,18,9,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 14px; font-weight: 700; letter-spacing: 0.05em;
+  }
+  .nav-brand .logo-circle {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900; color: var(--gold);
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 13px; font-weight: 400; letter-spacing: 0.08em;
+    transition: color 0.2s; text-transform: uppercase;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding-top: 60px;
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-bg-circle {
+    position: absolute; width: 600px; height: 600px; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+  .hero-bg-circle2 {
+    position: absolute; width: 900px; height: 900px; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.05);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+  .hero-content { position: relative; z-index: 2; text-align: center; max-width: 800px; padding: 0 2rem; }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 12px; justify-content: center;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold); opacity: 0.5;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900; line-height: 1.0;
+    color: var(--white); margin-bottom: 0.5rem;
+  }
+  .hero-title-cn {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 700; color: var(--gold);
+    letter-spacing: 0.2em; margin-bottom: 2rem;
+  }
+  .hero-desc {
+    font-size: 15px; color: rgba(255,255,255,0.5);
+    line-height: 1.8; max-width: 480px; margin: 0 auto 3rem; letter-spacing: 0.02em;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold); color: var(--dark);
+    padding: 14px 32px; border-radius: 2px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; text-decoration: none;
+    cursor: pointer; border: none;
+    transition: background 0.2s, transform 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .hero-cta-ghost {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; color: rgba(255,255,255,0.7);
+    padding: 14px 32px; border-radius: 2px;
+    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 13px; font-weight: 400; letter-spacing: 0.15em;
+    text-transform: uppercase; text-decoration: none;
+    cursor: pointer; margin-left: 12px;
+    transition: border-color 0.2s, color 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .hero-cta-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    position: absolute; bottom: 3rem; left: 0; right: 0;
+    display: flex; justify-content: center; gap: 4rem; z-index: 2;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); }
+  .stat-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+  section { padding: 6rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; color: var(--ink); line-height: 1.2; margin-bottom: 1.5rem;
+  }
+  .section-title span { color: var(--gold); }
+  .divider { width: 48px; height: 2px; background: var(--gold); margin-bottom: 2rem; }
+
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-text p { font-size: 15px; color: var(--mid); line-height: 1.9; margin-bottom: 1.2rem; }
+  .about-card {
+    background: var(--dark); padding: 3rem; position: relative; overflow: hidden;
+  }
+  .about-card::before {
+    content: '"'; position: absolute; top: -20px; left: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 120px; color: rgba(201,168,76,0.15); font-weight: 900; line-height: 1;
+  }
+  .about-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--white); line-height: 1.6;
+    position: relative; z-index: 1; margin-bottom: 1.5rem;
+  }
+  .about-quote-cn { font-family: 'Noto Serif SC', serif; font-size: 0.9rem; color: var(--gold); letter-spacing: 0.1em; }
+  .about-card-accent { position: absolute; bottom: 0; right: 0; width: 80px; height: 80px; background: var(--gold); opacity: 0.15; }
+
+  #activities { background: var(--cream); }
+  .activities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .activity-card {
+    background: var(--white); border: 1px solid rgba(201,168,76,0.15);
+    padding: 2rem; position: relative; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s; cursor: default;
+  }
+  .activity-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,18,9,0.1); }
+  .activity-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .activity-card:hover::after { transform: scaleX(1); }
+  .activity-icon { width: 48px; height: 48px; border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 1.2rem; color: var(--gold); }
+  .activity-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--ink); margin-bottom: 0.8rem; }
+  .activity-desc { font-size: 13.5px; color: var(--mid); line-height: 1.8; }
+  .activity-tag { display: inline-block; margin-top: 1rem; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(201,168,76,0.4); padding: 3px 10px; border-radius: 1px; }
+
+  #team { background: var(--white); }
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .member-card { text-align: center; padding: 2rem 1rem; border: 1px solid rgba(201,168,76,0.1); transition: border-color 0.2s; }
+  .member-card:hover { border-color: rgba(201,168,76,0.4); }
+  .member-avatar { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--white); }
+  .member-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.3rem; }
+  .member-role { font-size: 12px; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .member-dept { font-size: 12px; color: var(--muted); }
+
+  #join { background: var(--dark); text-align: center; position: relative; overflow: hidden; }
+  #join::before {
+    content: 'JOIN'; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif; font-size: 20vw; font-weight: 900;
+    color: rgba(201,168,76,0.04); white-space: nowrap; pointer-events: none;
+  }
+  #join .section-title { color: var(--white); }
+  .join-desc { font-size: 15px; color: rgba(255,255,255,0.5); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.8; }
+  .join-form { max-width: 500px; margin: 0 auto; position: relative; z-index: 1; }
+  .join-row { display: flex; gap: 1rem; margin-bottom: 1rem; }
+  .join-input {
+    flex: 1; background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 12px 16px; color: var(--white);
+    font-size: 14px; font-family: 'DM Sans', sans-serif;
+    outline: none; border-radius: 2px; transition: border-color 0.2s;
+  }
+  .join-input::placeholder { color: rgba(255,255,255,0.3); }
+  .join-input:focus { border-color: var(--gold); }
+  .join-btn {
+    width: 100%; background: var(--gold); color: var(--dark);
+    border: none; padding: 14px; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer;
+    border-radius: 2px; font-family: 'DM Sans', sans-serif; transition: background 0.2s;
+  }
+  .join-btn:hover { background: var(--gold-light); }
+  .join-benefits { display: flex; justify-content: center; gap: 3rem; margin-top: 4rem; flex-wrap: wrap; }
+  .benefit { text-align: center; }
+  .benefit-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .benefit-label { font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  #contact { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-info p { font-size: 14px; color: var(--mid); line-height: 1.9; margin-bottom: 2rem; }
+  .contact-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1.5rem; }
+  .contact-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin-top: 6px; flex-shrink: 0; }
+  .contact-item-text { font-size: 14px; color: var(--mid); }
+  .contact-item-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
+  .contact-map-placeholder {
+    background: var(--white); border: 1px solid rgba(201,168,76,0.2);
+    height: 280px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; flex-direction: column; gap: 0.5rem;
+  }
+  .contact-map-placeholder::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .map-pin { font-size: 2rem; position: relative; z-index: 1; }
+  .map-label { font-family: 'Playfair Display', serif; font-size: 0.85rem; color: var(--gold); text-align: center; position: relative; z-index: 1; }
+
+  footer { background: var(--dark); padding: 2.5rem 2rem; text-align: center; border-top: 1px solid rgba(201,168,76,0.1); }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--gold); margin-bottom: 0.5rem; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 0.05em; }
+
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .activities-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+    .hero-stats { gap: 2rem; }
+    .join-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="logo-circle">E</div>
+    JIFT English Club
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">关于我们</a></li>
+    <li><a href="#activities">活动</a></li>
+    <li><a href="#team">团队</a></li>
+    <li><a href="#join">加入我们</a></li>
+    <li><a href="#contact">联系</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">江西服装学院</div>
+    <h1 class="hero-title">English<br>Club</h1>
+    <div class="hero-title-cn">英语协会</div>
+    <p class="hero-desc">用英语开眼界，以文化结人心。我们是JIFT最具活力的英语学习社群，欢迎每一位热爱语言与世界的你。</p>
+    <div>
+      <button class="hero-cta" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">立即加入 →</button>
+      <button class="hero-cta-ghost" onclick="document.getElementById('activities').scrollIntoView({behavior:'smooth'})">了解活动</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">200+</div><div class="stat-label">活跃成员</div></div>
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">年度活动</div></div>
+    <div class="stat"><div class="stat-num">5+</div><div class="stat-label">合作年级</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-label">成长可能</div></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">关于<span>英语协会</span></h2>
+        <div class="divider"></div>
+        <p>江西服装学院英语协会（JIFT English Club）成立以来，致力于为全校同学提供一个开放、包容的英语学习与交流平台，帮助大家在专业学习之余，拓宽国际视野，提升英语综合能力。</p>
+        <p>我们相信，语言是通往世界的桥梁。无论你的英语水平如何，只要你充满热情与好奇，这里都有属于你的舞台。</p>
+        <p>协会每年组织英语演讲、辩论赛、英文话剧、文化沙龙等丰富活动，也与校内各学院及校外机构积极合作，为会员创造更广阔的发展机会。</p>
+      </div>
+      <div class="about-visual">
+        <div class="about-card">
+          <p class="about-quote">"Language is the road map of a culture. It tells you where its people come from and where they are going."</p>
+          <p class="about-quote-cn">语言是文化的路标，指引我们从哪里来，走向何方。</p>
+          <div class="about-card-accent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="activities">
+  <div class="section-inner fade-in">
+    <div class="section-label">Activities</div>
+    <h2 class="section-title">协会<span>活动</span></h2>
+    <div class="divider"></div>
+    <div class="activities-grid">
+      <div class="activity-card">
+        <div class="activity-icon">🎤</div>
+        <div class="activity-title">英语演讲赛</div>
+        <p class="activity-desc">每学期举办校级英语演讲比赛，从备赛培训到正式比拼，全程陪伴，助你在舞台上绽放自信。</p>
+        <span class="activity-tag">每学期</span>
+      </div>
+      <div class="activity-card">
+        <div class="activity-icon">💬</div>
+        <div class="activity-title">English Corner</div>
+        <p class="activity-desc">每周固定举办英语角活动，自由话题，轻松氛围，和志同道合的伙伴用英语聊天、交流思想。</p>
+        <span class="activity-tag">每周</span>
+      </div>
+      <div class="activity-card">
+        <div class="activity-icon">🎭</div>
+        <div class="activity-title">英文话剧</div>
+        <p class="activity-desc">排练经典英文剧目，从剧本到舞台，考验语言更考验创造力，是协会最受期待的年度大戏。</p>
+        <span class="activity-tag">每年</span>
+      </div>
+      <div class="activity-card">
+        <div class="activity-icon">🏆</div>
+        <div class="activity-title">辩论赛</div>
+        <p class="activity-desc">英语辩论训练批判性思维与表达能力，赛制严谨，氛围热烈，是锻炼逻辑与口才的最佳舞台。</p>
+        <span class="activity-tag">赛季</span>
+      </div>
+      <div class="activity-card">
+        <div class="activity-icon">🌍</div>
+        <div class="activity-title">文化沙龙</div>
+        <p class="activity-desc">以英语为媒，探索多元文化。电影、音乐、文学、节日……每次沙龙都是一趟文化之旅。</p>
+        <span class="activity-tag">月度</span>
+      </div>
+      <div class="activity-card">
+        <div class="activity-icon">📝</div>
+        <div class="activity-title">英语写作工坊</div>
+        <p class="activity-desc">从日记到议论文，从邮件到创意写作，系统提升英语书面表达，配备专业批改与点评。</p>
+        <span class="activity-tag">不定期</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="section-inner fade-in">
+    <div class="section-label">Our Team</div>
+    <h2 class="section-title">核心<span>团队</span></h2>
+    <div class="divider"></div>
+    <div class="team-grid">
+      <div class="member-card">
+        <div class="member-avatar" style="background: linear-gradient(135deg,#C9A84C,#8B6914);">会长</div>
+        <div class="member-name">会长</div>
+        <div class="member-role">President</div>
+        <div class="member-dept">总负责·战略规划</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar" style="background: linear-gradient(135deg,#2C5F8A,#1A3D5C);">副会</div>
+        <div class="member-name">副会长</div>
+        <div class="member-role">Vice President</div>
+        <div class="member-dept">活动统筹·对外联络</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar" style="background: linear-gradient(135deg,#5C8A2C,#3D5C1A);">宣传</div>
+        <div class="member-name">宣传部长</div>
+        <div class="member-role">PR Director</div>
+        <div class="member-dept">宣传推广·视觉设计</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar" style="background: linear-gradient(135deg,#8A2C5C,#5C1A3D);">活动</div>
+        <div class="member-name">活动部长</div>
+        <div class="member-role">Events Director</div>
+        <div class="member-dept">活动策划·现场执行</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="section-inner fade-in" style="position:relative;z-index:1;">
+    <div class="section-label" style="color:var(--gold);">Join Us</div>
+    <h2 class="section-title">加入我们</h2>
+    <p class="join-desc">无论你是英语初学者还是流利使用者，英语协会都欢迎你。填写下方信息，我们会尽快与你联系！</p>
+    <div class="join-form">
+      <div class="join-row">
+        <input class="join-input" type="text" placeholder="你的姓名" id="f-name">
+        <input class="join-input" type="text" placeholder="学号" id="f-sid">
+      </div>
+      <div class="join-row">
+        <input class="join-input" type="text" placeholder="所在学院/专业" id="f-dept">
+        <input class="join-input" type="text" placeholder="QQ / 微信" id="f-contact">
+      </div>
+      <button class="join-btn" onclick="handleJoin()">提交报名 →</button>
+      <p id="join-msg" style="color:#E8C97A;font-size:13px;margin-top:1rem;min-height:20px;"></p>
+    </div>
+    <div class="join-benefits">
+      <div class="benefit"><div class="benefit-icon">🎓</div><div class="benefit-label">技能提升</div></div>
+      <div class="benefit"><div class="benefit-icon">🤝</div><div class="benefit-label">结交好友</div></div>
+      <div class="benefit"><div class="benefit-icon">🌟</div><div class="benefit-label">舞台机会</div></div>
+      <div class="benefit"><div class="benefit-icon">📜</div><div class="benefit-label">证书荣誉</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner fade-in">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-label">Contact</div>
+        <h2 class="section-title">联系<span>我们</span></h2>
+        <div class="divider"></div>
+        <p>有任何疑问或合作意向，欢迎随时联系英语协会。我们期待与你相遇！</p>
+        <div class="contact-item">
+          <div class="contact-dot"></div>
+          <div>
+            <div class="contact-item-label">地址</div>
+            <div class="contact-item-text">江西省南昌市经济技术开发区<br>江西服装学院 学生活动中心</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-dot"></div>
+          <div>
+            <div class="contact-item-label">QQ群</div>
+            <div class="contact-item-text">JIFT英语协会官方群</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-dot"></div>
+          <div>
+            <div class="contact-item-label">微信公众号</div>
+            <div class="contact-item-text">JIFT英语协会</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-map-placeholder">
+          <div class="map-pin">📍</div>
+          <div class="map-label">江西服装学院<br>英语协会</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">JIFT English Club · 英语协会</div>
+  <div class="footer-copy">© 2025 江西服装学院英语协会 · Jiangxi Institute of Fashion Technology</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  function handleJoin() {
+    const name = document.getElementById('f-name').value.trim();
+    const sid = document.getElementById('f-sid').value.trim();
+    const msg = document.getElementById('join-msg');
+    if(!name || !sid) { msg.textContent = '请至少填写姓名和学号。'; msg.style.color='#E87070'; return; }
+    msg.style.color='#E8C97A';
+    msg.textContent = '✓ 报名信息已提交！我们会尽快通过QQ/微信联系你，期待与你相遇 ✦';
+    ['f-name','f-sid','f-dept','f-contact'].forEach(id => document.getElementById(id).value='');
+  }
+</script>
+</body>
+</html>
